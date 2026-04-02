@@ -1,0 +1,8 @@
+apiVersion: v2
+name: mcp-server
+description: Get up and running mcp-sever
+
+type: application
+
+version: 0.0.1
+

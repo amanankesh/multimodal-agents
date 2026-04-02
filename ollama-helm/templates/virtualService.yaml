@@ -1,0 +1,19 @@
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: ollama-vs
+  namespace: ollama
+spec:
+  gateways:
+  - istio-system/default-gateway
+  hosts:
+  - project-dev.jiostar.com
+  http:
+  - match:
+    - uri:
+        prefix: /llm
+    route:
+    - destination:
+        host: ollama.ollama.svc.cluster.local
+        port:
+          number: 11434

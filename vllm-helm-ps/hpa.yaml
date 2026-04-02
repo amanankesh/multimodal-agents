@@ -1,0 +1,82 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: vllm-gpt-oss-scaledobject
+  namespace: vllm-ps
+spec:
+  scaleTargetRef:
+    name: vllm-gpt-oss-deployment-vllm
+  minReplicaCount: 2
+  maxReplicaCount: 2
+  pollingInterval: 15
+  cooldownPeriod: 300
+  triggers:
+    - type: prometheus
+      metadata:
+        serverAddress: http://prometheus-operated.monitoring.svc:9090
+        metricName: vllm_num_requests_waiting
+        query: max(vllm:num_requests_waiting{model_name="openai/gpt-oss-20b", namespace="vllm-ps"})
+        threshold: "24"
+
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: vllm-qwen3-scaledobject
+  namespace: vllm-ps
+spec:
+  scaleTargetRef:
+    name: vllm-qwen3-deployment-vllm
+  minReplicaCount: 2
+  maxReplicaCount: 10
+  pollingInterval: 15
+  cooldownPeriod: 300
+  triggers:
+    - type: prometheus
+      metadata:
+        serverAddress: http://prometheus-operated.monitoring.svc:9090
+        metricName: vllm_num_requests_waiting
+        query: max(vllm:num_requests_waiting{model_name="Qwen/Qwen3-8B-AWQ", namespace="vllm-ps"})
+        threshold: "6"
+
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: vllm-llama3-scaledobject
+  namespace: vllm-ps
+spec:
+  scaleTargetRef:
+    name: vllm-llama3-deployment-vllm
+  minReplicaCount: 2
+  maxReplicaCount: 3
+  pollingInterval: 15
+  cooldownPeriod: 300
+  triggers:
+    - type: prometheus
+      metadata:
+        serverAddress: http://prometheus-operated.monitoring.svc:9090
+        metricName: vllm_num_requests_waiting
+        query: max(vllm:num_requests_waiting{model_name="kosbu/Llama-3.3-70B-Instruct-AWQ", namespace="vllm-ps"})
+        threshold: "9"
+
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: vllm-qwen25-scaledobject
+  namespace: vllm-ps
+spec:
+  scaleTargetRef:
+    name: vllm-qwen-25-vl-deployment-vllm
+  minReplicaCount: 2
+  maxReplicaCount: 2
+  pollingInterval: 15
+  cooldownPeriod: 300
+  triggers:
+    - type: prometheus
+      metadata:
+        serverAddress: http://prometheus-operated.monitoring.svc:9090
+        metricName: vllm_num_requests_waiting
+        query: max(vllm:num_requests_waiting{model_name="Qwen/Qwen2.5-VL-32B-Instruct-AWQ", namespace="vllm-ps"})
+        threshold: "6"

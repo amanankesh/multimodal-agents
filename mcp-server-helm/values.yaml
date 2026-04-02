@@ -1,0 +1,12 @@
+replicaCount: 1
+
+image:
+  repository: asia.gcr.io/js-project-dslabs/project/mcp_server/dev
+  tag: "100925"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+
+resources: {}

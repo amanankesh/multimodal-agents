@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: pv-vllm-qwen3
+  labels:
+    model: "vllm_qwen3"
+spec:
+  capacity:
+    storage: 50Gi
+  accessModes:
+    - ReadWriteMany
+  storageClassName: "enterprise-multishare-rwx"
+  persistentVolumeReclaimPolicy: Retain
+  volumeMode: Filesystem
+  csi:
+    driver: filestore.csi.storage.gke.io
+    volumeHandle: "modeInstance/asia-south1-b/project-filestore/project"
+    volumeAttributes:
+      ip: 172.22.200.2
+      volume: project
+      protocol: NFSv3
+

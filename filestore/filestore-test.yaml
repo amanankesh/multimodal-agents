@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: project-pv
+  annotations:
+    pv.kubernetes.io/provisioned-by: filestore.csi.storage.gke.io
+spec:
+  storageClassName: ""
+  capacity:
+    storage: 1Ti
+  accessModes:
+    - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain
+  volumeMode: Filesystem
+  csi:
+    driver: filestore.csi.storage.gke.io
+    volumeHandle: "modeInstance/asia-south1-b/project-filestore/project"
+    volumeAttributes:
+      ip: 172.22.200.2
+      volume: project
+---
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  name: project-pvc
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: ""
+  volumeName: project-pv
+  resources:
+    requests:
+      storage: 1Ti

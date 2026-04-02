@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gemini-router
+  labels:
+    app: gemini-router
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gemini-router
+  template:
+    metadata:
+      labels:
+        app: gemini-router
+    spec:
+      containers:
+        - name: gemini-router
+          # Registry path is independent of this repo folder name; change when you publish a new image.
+          image: asia.gcr.io/js-project-dslabs/project/gemini-router3-test/v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8001
+              name: http
+          resources:
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+            requests:
+              cpu: "250m"
+              memory: "256Mi"

@@ -1,0 +1,147 @@
+routerSpec:
+  autoscaling:
+    enabled: true
+    maxReplicas: 3
+    minReplicas: 1
+    targetCPUUtilizationPercentage: 80
+  resources:
+    limits:
+      cpu: 2
+      memory: 2Gi
+    requests:
+      cpu: 1
+      memory: 1Gi
+      
+servingEngineSpec:
+  modelSpec:
+  - name: "qwen3"
+    repository: "vllm/vllm-openai"
+    tag: "latest"
+    modelURL: "Qwen/Qwen3-8B-AWQ"
+    replicaCount: 2
+
+    requestCPU: 10
+    requestMemory: "16Gi"
+    requestGPU: 1
+
+
+    vllmConfig:
+      enableChunkedPrefill: true
+      enablePrefixCaching: true
+      maxModelLen: 8192
+      maxNumSeqs: 60
+      gpuMemoryUtilization: 0.8
+      dtype: "auto"
+      extraArgs: ["--trust-remote-code", "--max-num-batched-tokens", "4096"]
+
+  - name: "gpt-oss"
+    repository: "vllm/vllm-openai"
+    tag: "latest"
+    modelURL: "openai/gpt-oss-20b"
+    replicaCount: 2
+
+    requestCPU: 10
+    requestMemory: "16Gi"
+    requestGPU: 2
+
+    env:
+      - name: VLLM_USE_MMAP
+        value: "1"
+      - name: VLLM_GRAPH_PROMPT_RATIO
+        value: "0.0"
+      - name: OMP_NUM_THREADS
+        value: "8"
+      - name: NCCL_P2P_LEVEL
+        value: "SYS"
+
+    vllmConfig:
+      enableChunkedPrefill: true
+      enablePrefixCaching: true
+      maxModelLen: 8192
+      maxNumSeqs: 60
+      tensorParallelSize: 2
+      gpuMemoryUtilization: 0.95
+      dtype: "auto"
+      extraArgs: ["--enforce-eager", "--trust-remote-code", "--max-num-batched-tokens", "4096" ]
+
+
+  - name: "llama3"
+    repository: "vllm/vllm-openai"
+    tag: "latest"
+    modelURL: "kosbu/Llama-3.3-70B-Instruct-AWQ"
+    replicaCount: 2
+
+    requestCPU: 10
+    requestMemory: "16Gi"
+    requestGPU: 4
+
+    env:
+      - name: VLLM_USE_MMAP
+        value: "1"
+      - name: VLLM_GRAPH_PROMPT_RATIO
+        value: "0.0"
+      - name: OMP_NUM_THREADS
+        value: "8"
+      - name: NCCL_P2P_LEVEL
+        value: "SYS"
+
+
+    vllmConfig:
+      enableChunkedPrefill: true
+      enablePrefixCaching: true
+      maxModelLen: 8192
+      maxNumSeqs: 20
+      gpuMemoryUtilization: 0.95
+      tensorParallelSize: 4
+      dtype: "auto"
+      extraArgs: [ "--enforce-eager", "--trust-remote-code", "--max-num-batched-tokens", "4096"]
+
+  - name: "qwen-25-vl"
+    repository: "vllm/vllm-openai"
+    tag: "latest"
+    modelURL: "Qwen/Qwen2.5-VL-32B-Instruct-AWQ"
+    replicaCount: 2
+
+    requestCPU: 10
+    requestMemory: "16Gi"
+    requestGPU: 2
+
+    env:
+      - name: VLLM_USE_MMAP
+        value: "1"
+      - name: VLLM_GRAPH_PROMPT_RATIO
+        value: "0.0"
+      - name: OMP_NUM_THREADS
+        value: "8"
+      - name: NCCL_P2P_LEVEL
+        value: "SYS"
+
+    vllmConfig:
+      enableChunkedPrefill: true
+      enablePrefixCaching: true
+      maxModelLen: 8192
+      maxNumSeqs: 60
+      tensorParallelSize: 2
+      gpuMemoryUtilization: 0.95
+      dtype: "auto"
+      extraArgs: [ "--enforce-eager", "--trust-remote-code", "--max-num-batched-tokens", "4096" ]
+
+  - name: "llama-guard"
+    repository: "vllm/vllm-openai"
+    tag: "latest"
+    modelURL: "alpindale/Llama-Guard-3-1B"
+    replicaCount: 1
+
+    requestCPU: 10
+    requestMemory: "16Gi"
+    requestGPU: 1
+
+
+    vllmConfig:
+      enableChunkedPrefill: true
+      enablePrefixCaching: true
+      maxModelLen: 8192
+      maxNumSeqs: 20
+      gpuMemoryUtilization: 0.8
+      tensorParallelSize: 1
+      dtype: "auto"

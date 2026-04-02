@@ -1,0 +1,20 @@
+fastapi
+uvicorn[standard]
+pydantic
+
+google-genai
+google-auth
+requests
+pillow
+
+# document generation
+reportlab
+python-docx
+openpyxl
+python-pptx
+matplotlib
+python-dotenv
+
+# if using GCS storage
+google-cloud-storage
+google-auth

@@ -1,0 +1,131 @@
+# Project monorepo — keep secrets and machine-local files out of Git
+
+# -----------------------------------------------------------------------------
+# Environment and secrets
+# -----------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.p12
+*.pfx
+
+# GCP / cloud keys (add team-specific filenames here)
+**/js-project-dslabs.json
+**/application_default_credentials.json
+
+# -----------------------------------------------------------------------------
+# Python
+# -----------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg
+*.egg-info/
+.eggs/
+dist/
+build/
+pip-wheel-metadata/
+wheels/
+*.manifest
+*.spec
+
+# Virtual environments
+venv/
+.venv/
+ENV/
+env/
+.python-version
+
+# Test / coverage / quality
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+.hypothesis/
+.tox/
+nox/
+
+# -----------------------------------------------------------------------------
+# Node / JS (if used in this repo)
+# -----------------------------------------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# -----------------------------------------------------------------------------
+# Editors and IDEs
+# -----------------------------------------------------------------------------
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.c9/
+.settings/
+*.sublime-workspace
+*.sublime-project
+
+# VSCode — ignore local state; allow shared team defaults
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Cursor
+.cursor/
+
+# -----------------------------------------------------------------------------
+# OS
+# -----------------------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# -----------------------------------------------------------------------------
+# Logs and temp files
+# -----------------------------------------------------------------------------
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.temp
+
+# -----------------------------------------------------------------------------
+# Docker (local overrides)
+# -----------------------------------------------------------------------------
+**/.docker/
+
+# -----------------------------------------------------------------------------
+# Helm / Kubernetes (local or packaged charts)
+# -----------------------------------------------------------------------------
+*.tgz
+charts/*.tgz
+.cr-release-packages/
+
+# -----------------------------------------------------------------------------
+# Misc / legacy (safe to drop if unused)
+# -----------------------------------------------------------------------------
+/out-tsc
+/.sass-cache
+/connect.lock
+/coverage
+/libpeerconnection.log
+testem.log
+/typings
+instance/
